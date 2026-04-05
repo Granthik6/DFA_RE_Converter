@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DFA to Regular Expression Converter | State Elimination Method</title>
+  <meta name="description"
+    content="Interactive DFA to Regular Expression converter using the State Elimination Method with step-by-step visualization.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="header">
+    <div class="badge">Theory of Computation</div>
+    <h1>DFA → Regular Expression</h1>
+    <p>State Elimination Method — Interactive Converter & Visualizer</p>
+  </div>
+  <div class="container">
+    <div class="grid">
+      <div class="card" id="input-card">
+        <div class="card-title">
+          <div class="icon">⚙</div>DFA Configuration
+        </div>
+        <div class="form-group">
+          <label for="states-input">States (comma-separated)</label>
+          <input type="text" id="states-input" placeholder="q0, q1, q2">
+        </div>
+        <div class="form-group">
+          <label for="alphabet-input">Alphabet (comma-separated)</label>
+          <input type="text" id="alphabet-input" placeholder="a, b">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="start-select">Start State</label>
+            <select id="start-select">
+              <option value="">— set states first —</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Final States</label>
+            <div id="final-states-checkboxes" class="checkbox-group">
+              <span class="empty-hint">— set states first —</span>
+            </div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="applyConfig()">Apply Config</button>
+        </div>
+        <div id="config-msg" class="msg"></div>
+      </div>
+
+      <div class="card" id="trans-card">
+        <div class="card-title">
+          <div class="icon">🔗</div>Transitions
+        </div>
+        <div class="trans-input-row">
+          <div class="form-group" style="margin:0"><label for="tr-from">From</label><select id="tr-from"></select></div>
+          <div class="form-group" style="margin:0"><label for="tr-sym">Symbol</label><select id="tr-sym"></select></div>
+          <div class="form-group" style="margin:0"><label for="tr-to">To</label><select id="tr-to"></select></div>
+          <button class="btn btn-secondary" onclick="addTransition()" style="height:40px;margin-bottom:0">+ Add</button>
+        </div>
+        <div id="trans-table-wrap">
+          <table class="trans-table" id="trans-table">
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>Symbol</th>
+                <th>To</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="trans-body"></tbody>
+          </table>
+          <div class="empty" id="trans-empty">No transitions added yet.</div>
+        </div>
+        <div id="trans-msg" class="msg"></div>
+      </div>
+    </div>
+
+    <!-- Visualization -->
+    <div class="grid" style="margin-top:24px">
+      <div class="card full-width" id="viz-card">
+        <div class="card-title">
+          <div class="icon">📊</div>DFA Visualization
+        </div>
+        <svg id="dfa-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <!-- Convert button -->
+    <div style="text-align:center;margin-top:28px">
+      <button class="btn btn-success" onclick="convertToRE()" style="padding:14px 36px;font-size:1rem">🚀 Convert to
+        Regular Expression</button>
+    </div>
+    <div id="convert-msg" class="msg" style="max-width:700px;margin:12px auto"></div>
+
+    <!-- Steps & Result -->
+    <div class="grid" style="margin-top:28px">
+      <div class="card full-width" id="steps-card" style="display:none">
+        <div class="card-title">
+          <div class="icon">📝</div>Step-by-Step Elimination
+        </div>
+        <div id="steps-container"></div>
+      </div>
+    </div>
+    <div id="result-container"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
